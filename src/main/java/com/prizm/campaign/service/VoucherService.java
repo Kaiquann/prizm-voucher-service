@@ -52,6 +52,13 @@ public class VoucherService {
             return RedeemResponse.fail("Campaign is not active");
         }
 
+        // voided redemptions still count towards the limit
+        long userRedemptions = redemptionRepository.countByCampaignIdAndUserId(campaign.getId(), userId);
+        if (userRedemptions >= campaign.getMaxRedemptionsPerUser()) {
+            return RedeemResponse.fail("Redemption limit reached: user may redeem at most "
+                    + campaign.getMaxRedemptionsPerUser() + " vouchers per campaign");
+        }
+
         if (campaign.getRemainingStock() <= 0) {
             return RedeemResponse.fail("Campaign out of stock");
         }
