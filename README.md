@@ -22,6 +22,8 @@ H2 in-memory DB, seeded from `src/main/resources/schema.sql` + `data.sql` on sta
 | GET | `/campaigns/{id}/stats` | Stock + redemption counts |
 | GET | `/campaigns/by-client/{clientCode}/stats` | Same, per client |
 
+Redeem rejects users who have reached the campaign's per-user redemption limit (default 2).
+
 ## Sample data
 
 Campaign 1 (`ACME`, "Raya Flash Deal") — vouchers `RAYA-0001` … `RAYA-0006`
